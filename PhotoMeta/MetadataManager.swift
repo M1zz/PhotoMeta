@@ -116,12 +116,6 @@ class MetadataManager {
         // GPS 데이터 제거
         properties.removeValue(forKey: kCGImagePropertyGPSDictionary as String)
         
-        // EXIF에서 GPS 관련 제거
-        if var exif = properties[kCGImagePropertyExifDictionary as String] as? [String: Any] {
-            exif.removeValue(forKey: kCGImagePropertyExifGPSAreaInformation as String)
-            properties[kCGImagePropertyExifDictionary as String] = exif
-        }
-        
         return createImage(from: source, type: type, properties: properties)
     }
     
